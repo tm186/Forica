@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>FORICA — Dashboard</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <link rel="preconnect" href="https://power.larc.nasa.gov" crossorigin />
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com" crossorigin />
+    <meta name="theme-color" content="#0d1b12" />
+    <script defer src="/assets/common.js"></script>
+    <script defer src="/assets/dashboard.js"></script>
+  </head>
+  <body class="theme-dark">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/index.html" aria-label="FORICA Home">
+          <span class="brand-mark" aria-hidden="true">ⵙ</span>
+          <span class="brand-text">FORICA</span>
+        </a>
+        <nav class="nav">
+          <a class="nav-link active" href="/dashboard.html" aria-current="page">Dashboard</a>
+          <a class="nav-link" href="/trends.html">Trends</a>
+          <a class="nav-link" href="/about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main">
+      <h1 class="title">Dashboard</h1>
+      <p class="subtitle">
+        Select a location and date to see the historical likelihood of conditions.
+      </p>
+
+      <form id="query-form" class="panel" aria-describedby="query-hint">
+        <div id="query-hint" class="sr-only">
+          Enter a place name, pick a date, and adjust thresholds to compute probabilities.
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="place">Place (English)</label>
+            <input id="place" name="place" type="text" placeholder="e.g., Denver, Colorado" autocomplete="off" required />
+            <div id="place-suggest" class="suggest"></div>
+          </div>
+
+          <div class="field">
+            <label for="date">Target date</label>
+            <input id="date" name="date" type="date" required />
+            <small class="hint">We’ll sample ±7 days around this date across past years.</small>
+          </div>
+
+          <div class="field">
+            <label for="window">Window (days)</label>
+            <input id="window" name="window" type="number" value="7" min="0" max="15" />
+          </div>
+
+          <fieldset class="field">
+            <legend>Thresholds</legend>
+            <div class="thresholds">
+              <label>Very hot (°C) <input id="thr-hot" type="number" value="32" /></label>
+              <label>Very cold (°C) <input id="thr-cold" type="number" value="0" /></label>
+              <label>Very wet (mm) <input id="thr-wet" type="number" value="10" /></label>
+              <label>Very windy (m/s) <input id="thr-wind" type="number" value="10" /></label>
+              <label>Uncomfortable HI (°C) <input id="thr-hi" type="number" value="35" /></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-accent" type="submit">Compute likelihoods</button>
+          <button class="btn btn-ghost" type="reset">Reset</button>
+        </div>
+      </form>
+
+      <section id="results" class="results" aria-live="polite" aria-busy="false">
+        <div class="placeholder">Results will appear here.</div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="muted">Data: NASA POWER • Geocoding: Open‑Meteo • Language forced to English</p>
+      </div>
+    </footer>
+  </body>
+</html>

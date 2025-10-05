@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d1b12" />
+    <title>FORICA — About</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body class="theme-dark">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/index.html" aria-label="FORICA Home">
+          <span class="brand-mark" aria-hidden="true">ⵙ</span>
+          <span class="brand-text">FORICA</span>
+        </a>
+        <nav class="nav">
+          <a class="nav-link" href="/dashboard.html">Dashboard</a>
+          <a class="nav-link" href="/trends.html">Trends</a>
+          <a class="nav-link active" href="/about.html" aria-current="page">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main">
+      <h1 class="title">About FORICA</h1>
+      <p class="prose">
+        FORICA (Forecast Odds from Climatology &amp; Analysis) helps you plan outdoor activities by
+        summarizing decades of NASA Earth observation data for any place and date. It estimates the
+        probability of specific conditions—very hot, very cold, very wet, very windy, or very
+        uncomfortable—based on historical observations, not a weather forecast.
+      </p>
+      <ul class="prose">
+        <li>Language is always English for consistency across regions.</li>
+        <li>Design is dark, earthy, and accessible with high contrast.</li>
+        <li>No external libraries; lightweight and quick to load.</li>
+        <li>Data sources: NASA POWER (daily), Open‑Meteo Geocoding.</li>
+      </ul>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="muted">© <span id="year"></span> FORICA</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

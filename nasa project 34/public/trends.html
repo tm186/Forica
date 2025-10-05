@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>FORICA — Trends</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <link rel="preconnect" href="https://power.larc.nasa.gov" crossorigin />
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com" crossorigin />
+    <meta name="theme-color" content="#0d1b12" />
+    <script defer src="/assets/common.js"></script>
+    <script defer src="/assets/trends.js"></script>
+  </head>
+  <body class="theme-dark">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/index.html" aria-label="FORICA Home">
+          <span class="brand-mark" aria-hidden="true">ⵙ</span>
+          <span class="brand-text">FORICA</span>
+        </a>
+        <nav class="nav">
+          <a class="nav-link" href="/dashboard.html">Dashboard</a>
+          <a class="nav-link active" href="/trends.html" aria-current="page">Trends</a>
+          <a class="nav-link" href="/about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main">
+      <h1 class="title">Trends</h1>
+      <p class="subtitle">
+        Year-by-year likelihood near your chosen date, so you can see change over time.
+      </p>
+
+      <form id="trend-form" class="panel">
+        <div class="form-grid">
+          <div class="field">
+            <label for="place">Place (English)</label>
+            <input id="place" name="place" type="text" placeholder="e.g., Athens, Greece" autocomplete="off" required />
+            <div id="place-suggest" class="suggest"></div>
+          </div>
+
+          <div class="field">
+            <label for="date">Target date</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="window">Window (days)</label>
+            <input id="window" name="window" type="number" value="7" min="0" max="15" />
+          </div>
+
+          <div class="field">
+            <label for="metric">Metric</label>
+            <select id="metric" name="metric">
+              <option value="hot">Very hot (≥ threshold °C)</option>
+              <option value="cold">Very cold (≤ threshold °C)</option>
+              <option value="wet">Very wet (≥ threshold mm)</option>
+              <option value="wind">Very windy (≥ threshold m/s)</option>
+              <option value="hi">Uncomfortable heat index (≥ threshold °C)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="threshold">Threshold</label>
+            <input id="threshold" name="threshold" type="number" value="32" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-accent" type="submit">Compute trend</button>
+          <button class="btn btn-ghost" type="reset">Reset</button>
+        </div>
+      </form>
+
+      <section id="trend-results" class="results" aria-live="polite" aria-busy="false">
+        <div class="placeholder">Trend chart will appear here.</div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="muted">Data: NASA POWER • Language forced to English</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>FORICA — Forecast Odds from Climatology & Analysis</title>
+    <meta name="description" content="FORICA: Know the historical likelihood of very hot, cold, wet, windy, or uncomfortable conditions for any location and date using NASA data." />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <link rel="preconnect" href="https://power.larc.nasa.gov" crossorigin />
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com" crossorigin />
+    <meta name="theme-color" content="#0d1b12" />
+  </head>
+  <body class="theme-dark">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/index.html" aria-label="FORICA Home">
+          <span class="brand-mark" aria-hidden="true">ⵙ</span>
+          <span class="brand-text">FORICA</span>
+        </a>
+        <nav class="nav">
+          <a class="nav-link" href="/dashboard.html">Dashboard</a>
+          <a class="nav-link" href="/trends.html">Trends</a>
+          <a class="nav-link" href="/about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container hero">
+      <section class="hero-content">
+        <h1 class="title text-balance">Plan smarter with Earth’s memory</h1>
+        <p class="subtitle text-pretty">
+          Use decades of NASA Earth observation data to see the odds of
+          very hot, cold, wet, windy, or uncomfortable conditions for any place and date.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-accent" href="/dashboard.html">Open dashboard</a>
+          <a class="btn btn-ghost" href="/trends.html">View trends</a>
+        </div>
+      </section>
+
+      <section class="feature-grid">
+        <article class="card">
+          <h2 class="card-title">Personalized queries</h2>
+          <p class="card-body">
+            Pick a location and day of year. Get probabilities tailored to your plan.
+          </p>
+        </article>
+        <article class="card">
+          <h2 class="card-title">Earth-first, dark theme</h2>
+          <p class="card-body">
+            A calm, forest-inspired palette designed for focus and clarity.
+          </p>
+        </article>
+        <article class="card">
+          <h2 class="card-title">Fast & lightweight</h2>
+          <p class="card-body">
+            No heavy libraries. Just clean HTML, CSS, and vanilla JS.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="muted">Data: NASA POWER • Geocoding: Open‑Meteo • Language: English</p>
+        <p class="muted">© <span id="year"></span> FORICA</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
